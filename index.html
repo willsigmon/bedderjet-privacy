@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BedderJet Privacy Policy</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #FAF8F4;
+    --ink: #1a1a1a;
+    --muted: #5b5b5b;
+    --accent: #7a1f1f;
+    --rule: #e4ded2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B0B0E;
+      --ink: #eceae4;
+      --muted: #a6a29a;
+      --accent: #e0a06e;
+      --rule: #2a2a2e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    letter-spacing: -0.02em;
+    margin: 0 0 4px;
+  }
+  .updated {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0 0 40px;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 40px 0 12px;
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+  }
+  h2:first-of-type { border-top: none; padding-top: 0; }
+  p, li { color: var(--ink); font-size: 1rem; }
+  ul { padding-left: 1.2em; }
+  a { color: var(--accent); }
+  strong { font-weight: 600; }
+  code {
+    background: var(--rule);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy Policy for BedderJet</h1>
+<p class="updated">Last updated: July 7, 2026</p>
+
+<h2>Overview</h2>
+<p>BedderJet is an iOS and macOS app that lets you control a BedJet climate device. It works in one of two ways, both of which you choose and configure yourself:</p>
+<ul>
+<li><strong>Direct Bluetooth mode</strong> — the app talks directly to your BedJet device over Bluetooth Low Energy (BLE). No network connection is involved.</li>
+<li><strong>Home Assistant mode</strong> — the app sends commands to a Home Assistant instance that you host and control, using a URL and access token that you provide.</li>
+</ul>
+<p>BedderJet does not have a backend server operated by the developer. There is no analytics, advertising, or tracking of any kind built into the app.</p>
+
+<h2>Information We Access</h2>
+<p>BedderJet accesses the following information, entirely on your own device and (in Home Assistant mode) your own self-hosted server:</p>
+<ul>
+<li><strong>Bluetooth device state</strong> — when connected directly to a BedJet, the app reads and sends BLE data (temperature, fan speed, mode, timers) to control the device.</li>
+<li><strong>Home Assistant connection details</strong> — if you choose Home Assistant mode, you provide your own Home Assistant base URL and a long-lived access token so the app can send commands to your own server.</li>
+<li><strong>App preferences you create</strong> — bed names, custom presets, and biorhythm (overnight temperature schedule) sequences that you configure within the app.</li>
+</ul>
+<p>BedderJet does not access your contacts, location, photos, camera, microphone, health data, or any other information beyond what is described above, and does not request permissions beyond Bluetooth access (and local network access, where required for Home Assistant mode).</p>
+
+<h2>Where Your Data Goes</h2>
+<p><strong>The developer of BedderJet never receives your data.</strong> There is no third-party or developer-owned backend that the app communicates with. Specifically:</p>
+<ul>
+<li>In <strong>direct Bluetooth mode</strong>, data only ever travels between your device and your own BedJet hardware over Bluetooth. It never leaves your device.</li>
+<li>In <strong>Home Assistant mode</strong>, data only ever travels between your device and the Home Assistant server URL that <em>you</em> typed into Settings — a server you own, host, and control. BedderJet does not proxy, log, or relay this traffic through any server owned by the developer.</li>
+</ul>
+<p>Biorhythm sequences you build can either stay entirely on your device, or — if you're using Home Assistant mode and choose to — be uploaded as a script to your own Home Assistant instance so it can run the schedule server-side overnight. That upload, like everything else in Home Assistant mode, goes directly from your device to your own server.</p>
+
+<h2>Local Storage</h2>
+<p>Data BedderJet stores is kept locally on your device:</p>
+<ul>
+<li><strong>Home Assistant access token</strong> — stored securely in the iOS/macOS Keychain. It is never written to app preferences, logs, or any file that could be casually inspected or synced elsewhere.</li>
+<li><strong>Bed names, presets, biorhythm sequences, and your Home Assistant server URL</strong> — stored locally on-device. This is non-sensitive configuration data used only to run the app the way you've set it up.</li>
+</ul>
+<p>None of this locally stored data is transmitted to the developer.</p>
+
+<h2>Analytics, Tracking, and Third-Party SDKs</h2>
+<p>BedderJet contains <strong>no analytics SDKs, no crash-reporting SDKs, no advertising SDKs, and no third-party tracking of any kind.</strong> We do not use cookies, device fingerprinting, or any cross-app tracking identifiers.</p>
+
+<h2>Data Sale</h2>
+<p>We do not sell, rent, or trade your data. We can't — the developer never receives it in the first place.</p>
+
+<h2>Children's Privacy</h2>
+<p>BedderJet is not directed at children and is not intended for use by children under 13. We do not knowingly collect personal information from children, and given the architecture described above, no personal information from any user, child or otherwise, is ever transmitted to us.</p>
+
+<h2>Your Control Over Your Data</h2>
+<p>Because everything is stored locally on your device or on infrastructure you own:</p>
+<ul>
+<li>You can delete your Home Assistant token, bed names, presets, and biorhythm sequences at any time from the app's Settings, or by deleting the app, which removes all locally stored data.</li>
+<li>Any data sent to your Home Assistant instance is governed by your own Home Assistant setup and retention practices, since it's your server.</li>
+</ul>
+
+<h2>Changes to This Policy</h2>
+<p>We may update this Privacy Policy from time to time, for example to reflect new app features or legal requirements. Any changes will be posted on this page with an updated "Last updated" date. If a future change introduces meaningfully different data practices, we will make that clear at the top of this document.</p>
+
+<h2>Contact Us</h2>
+<p>If you have questions about this Privacy Policy or how BedderJet handles data, contact: <a href="mailto:wjsigmon@gmail.com">wjsigmon@gmail.com</a></p>
+
+<footer>BedderJet — a personal project by Will Sigmon.</footer>
+</main>
+</body>
+</html>
